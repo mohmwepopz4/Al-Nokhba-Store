@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إيموجي ستوديو | 30 إيموجي تفاعلي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-1: #0b0d17;
+      --bg-2: #14182b;
+      --card: rgba(255, 255, 255, 0.06);
+      --card-border: rgba(255, 255, 255, 0.14);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent-1: #ff4d8d;
+      --accent-2: #7c3aed;
+      --accent-3: #06b6d4;
+      --gold: #fbbf24;
+      --ok: #10b981;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Cairo", sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 12% 15%, rgba(255, 77, 141, 0.24), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(6, 182, 212, 0.22), transparent 38%),
+        radial-gradient(circle at 50% 95%, rgba(124, 58, 237, 0.28), transparent 45%),
+        linear-gradient(160deg, var(--bg-1), var(--bg-2));
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 28px 18px 72px;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      border-radius: 28px;
+      padding: 36px 26px;
+      background: linear-gradient(135deg, rgba(255, 77, 141, 0.16), rgba(124, 58, 237, 0.16), rgba(6, 182, 212, 0.14));
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      margin-bottom: 26px;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "✨";
+      position: absolute;
+      left: 24px;
+      top: 16px;
+      font-size: 48px;
+      opacity: 0.25;
+      pointer-events: none;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(28px, 4.5vw, 46px);
+      font-weight: 900;
+      line-height: 1.2;
+      background: linear-gradient(90deg, #fff, #ffd6e7, #a5f3fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+    }
+
+    .hero-desc {
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 760px;
+      line-height: 1.75;
+    }
+
+    /* Support / InstaPay Card */
+    .support-strip {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 18px;
+      border-radius: 18px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+    }
+
+    .support-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .support-pill {
+      background: linear-gradient(135deg, var(--gold), #f59e0b);
+      color: #111827;
+      font-weight: 900;
+      font-size: 13px;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .instapay-num {
+      font-weight: 900;
+      font-size: 18px;
+      letter-spacing: 0.5px;
+      color: #fde68a;
+    }
+
+    .copy-btn {
+      border: 0;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 9px 16px;
+      border-radius: 12px;
+      color: #0b0d17;
+      background: linear-gradient(135deg, #67e8f9, #34d399);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .copy-btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--card-border);
+      background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      border-color: transparent;
+      transform: translateY(-1px);
+    }
+
+    .search-box {
+      min-width: 220px;
+      padding: 9px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--card-border);
+      background: rgba(15, 23, 42, 0.7);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+    .search-box:focus { border-color: var(--accent-3); }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 16px;
+    }
+
+    .emoji-card {
+      position: relative;
+      border: 1px solid var(--card-border);
+      background: var(--card);
+      backdrop-filter: blur(12px);
+      border-radius: 22px;
+      padding: 20px 14px 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      overflow: hidden;
+    }
+
+    .emoji-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 0%, var(--glow, rgba(255, 77, 141, 0.35)), transparent 70%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+
+    .emoji-card:hover {
+      transform: translateY(-6px) scale(1.015);
+      border-color: rgba(255, 255, 255, 0.38);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.35);
+    }
+
+    .emoji-card:hover::before { opacity: 1; }
+
+    .emoji-glyph {
+      font-size: 48px;
+      line-height: 1.1;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.25));
+      transition: transform 0.25s ease;
+    }
+
+    .emoji-card:hover .emoji-glyph { transform: scale(1.14) rotate(-4deg); }
+
+    .emoji-name { font-weight: 800; font-size: 15px; }
+    .emoji-cat {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--muted);
+    }
+
+    .emoji-num {
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      font-size: 11px;
+      font-weight: 800;
+      color: rgba(255, 255, 255, 0.45);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 7, 18, 0.72);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 440px;
+      border-radius: 26px;
+      background: linear-gradient(165deg, #161b33, #0e1224);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+      padding: 26px 22px;
+      position: relative;
+      animation: popIn 0.2s ease;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.94) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .modal-emoji-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .modal-emoji-box {
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
+      display: grid;
+      place-items: center;
+      font-size: 40px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .modal-title { font-size: 20px; font-weight: 900; }
+    .modal-sub { font-size: 13px; color: var(--muted); }
+
+    .field-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .phone-input {
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(2, 6, 23, 0.65);
+      color: #fff;
+      font-family: inherit;
+      font-size: 16px;
+      text-align: left;
+      direction: ltr;
+      outline: none;
+      margin-bottom: 14px;
+    }
+    .phone-input:focus { border-color: var(--accent-1); }
+
+    .support-note {
+      font-size: 13px;
+      line-height: 1.65;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      color: #fef3c7;
+      margin-bottom: 16px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      border: 0;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 900;
+      padding: 13px;
+      border-radius: 15px;
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      box-shadow: 0 12px 26px rgba(255, 77, 141, 0.35);
+    }
+
+    .status-msg {
+      margin-top: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #6ee7b7;
+      min-height: 20px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #10b981;
+      color: #052e16;
+      font-weight: 900;
+      font-size: 14px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 200;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="hero">
+      <div class="badge">🎨 مجموعة 30 إيموجي تفاعلي</div>
+      <h1>اختر الإيموجي اللي يعجبك وهتجيلك رسالة على الواتساب عشوائية</h1>
+      <p class="hero-desc">
+        دوس على أي إيموجي من الـ 30، اكتب رقمك، واستقبل مفاجأة عشوائية على الواتساب فوراً ✨
+      </p>
+
+      <div class="support-strip">
+        <div class="support-info">
+          <span class="support-pill">للدعم</span>
+          <span>إنستا باي (InstaPay):</span>
+          <span class="instapay-num" dir="ltr">01121196880</span>
+        </div>
+        <button class="copy-btn" type="button" onclick="copyInstaPay()">نسخ رقم إنستا باي</button>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <div class="filters" id="filters">
+        <button class="filter-btn active" data-cat="الكل">الكل (30)</button>
+        <button class="filter-btn" data-cat="مشاعر">مشاعر</button>
+        <button class="filter-btn" data-cat="احتفال">احتفال</button>
+        <button class="filter-btn" data-cat="طاقة">طاقة</button>
+        <button class="filter-btn" data-cat="رموز">رموز</button>
+      </div>
+      <input id="searchInput" class="search-box" type="search" placeholder="ابحث باسم الإيموجي..." />
+    </div>
+
+    <main class="grid" id="emojiGrid"></main>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <button class="close-btn" type="button" id="closeModal" aria-label="إغلاق">×</button>
+      <div class="modal-emoji-head">
+        <div class="modal-emoji-box" id="modalEmoji">😍</div>
+        <div>
+          <div class="modal-title" id="modalTitle">إيموجي</div>
+          <div class="modal-sub" id="modalSub">أدخل رقم هاتفك لإتمام الطلب</div>
+        </div>
+      </div>
+
+      <form id="phoneForm">
+        <label class="field-label" for="phoneInput">ادخل رقم الهاتف</label>
+        <input
+          id="phoneInput"
+          class="phone-input"
+          type="tel"
+          required
+          placeholder="01xxxxxxxxx"
+          inputmode="tel"
+        />
+
+        <div class="support-note">
+          💛 <strong>للدعم:</strong> 01121196880 إنستا باي (InstaPay)
+        </div>
+
+        <button class="submit-btn" type="submit">تأكيد الطلب</button>
+        <div class="status-msg" id="statusMsg"></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">تم نسخ 01121196880</div>
+
+  <script>
+    const EMOJIS = [
+      { id: 1, glyph: "😍", name: "عشق", cat: "مشاعر", glow: "rgba(244, 63, 94, 0.45)" },
+      { id: 2, glyph: "🔥", name: "نار", cat: "طاقة", glow: "rgba(249, 115, 22, 0.45)" },
+      { id: 3, glyph: "👑", name: "ملك", cat: "رموز", glow: "rgba(250, 204, 21, 0.45)" },
+      { id: 4, glyph: "💎", name: "ألماس", cat: "رموز", glow: "rgba(56, 189, 248, 0.45)" },
+      { id: 5, glyph: "🎉", name: "حفلة", cat: "احتفال", glow: "rgba(236, 72, 153, 0.45)" },
+      { id: 6, glyph: "🚀", name: "صاروخ", cat: "طاقة", glow: "rgba(99, 102, 241, 0.45)" },
+      { id: 7, glyph: "🤩", name: "مبهر", cat: "مشاعر", glow: "rgba(234, 179, 8, 0.45)" },
+      { id: 8, glyph: "💖", name: "قلب وردي", cat: "مشاعر", glow: "rgba(244, 114, 182, 0.45)" },
+      { id: 9, glyph: "⚡", name: "برق", cat: "طاقة", glow: "rgba(253, 224, 71, 0.45)" },
+      { id: 10, glyph: "🦋", name: "فراشة", cat: "رموز", glow: "rgba(168, 85, 247, 0.45)" },
+      { id: 11, glyph: "🥳", name: "تهاني", cat: "احتفال", glow: "rgba(20, 184, 166, 0.45)" },
+      { id: 12, glyph: "🌟", name: "نجمة", cat: "رموز", glow: "rgba(251, 191, 36, 0.45)" },
+      { id: 13, glyph: "😎", name: "كول", cat: "مشاعر", glow: "rgba(14, 165, 233, 0.45)" },
+      { id: 14, glyph: "🎈", name: "بالون", cat: "احتفال", glow: "rgba(239, 68, 68, 0.45)" },
+      { id: 15, glyph: "🍀", name: "حظ", cat: "رموز", glow: "rgba(16, 185, 129, 0.45)" },
+      { id: 16, glyph: "🤗", name: "حضن", cat: "مشاعر", glow: "rgba(251, 146, 60, 0.45)" },
+      { id: 17, glyph: "🥂", name: "نخب", cat: "احتفال", glow: "rgba(253, 230, 138, 0.45)" },
+      { id: 18, glyph: "💥", name: "انفجار", cat: "طاقة", glow: "rgba(225, 29, 72, 0.45)" },
+      { id: 19, glyph: "🌈", name: "قوس قزح", cat: "رموز", glow: "rgba(139, 92, 246, 0.45)" },
+      { id: 20, glyph: "🥰", name: "حب", cat: "مشاعر", glow: "rgba(251, 113, 133, 0.45)" },
+      { id: 21, glyph: "🎁", name: "هدية", cat: "احتفال", glow: "rgba(168, 85, 247, 0.45)" },
+      { id: 22, glyph: "🔥", name: "شرارة", cat: "طاقة", glow: "rgba(245, 158, 11, 0.45)" },
+      { id: 23, glyph: "✨", name: "بريق", cat: "رموز", glow: "rgba(103, 232, 249, 0.45)" },
+      { id: 24, glyph: "😇", name: "ملاك", cat: "مشاعر", glow: "rgba(147, 197, 253, 0.45)" },
+      { id: 25, glyph: "🎊", name: "مفرقعات", cat: "احتفال", glow: "rgba(52, 211, 153, 0.45)" },
+      { id: 26, glyph: "🛸", name: "فضاء", cat: "طاقة", glow: "rgba(129, 140, 248, 0.45)" },
+      { id: 27, glyph: "🧿", name: "خرزة زرقاء", cat: "رموز", glow: "rgba(34, 211, 238, 0.45)" },
+      { id: 28, glyph: "😜", name: "مرح", cat: "مشاعر", glow: "rgba(163, 230, 53, 0.45)" },
+      { id: 29, glyph: "🏆", name: "بطل", cat: "احتفال", glow: "rgba(234, 179, 8, 0.45)" },
+      { id: 30, glyph: "💫", name: "دوامة", cat: "طاقة", glow: "rgba(232, 121, 249, 0.45)" }
+    ];
+
+    let activeCat = "الكل";
+    let searchTerm = "";
+    let selectedEmoji = null;
+
+    const grid = document.getElementById("emojiGrid");
+    const backdrop = document.getElementById("modalBackdrop");
+    const phoneForm = document.getElementById("phoneForm");
+    const phoneInput = document.getElementById("phoneInput");
+    const statusMsg = document.getElementById("statusMsg");
+
+    function renderGrid() {
+      const list = EMOJIS.filter(item => {
+        const matchCat = activeCat === "الكل" || item.cat === activeCat;
+        const matchSearch = item.name.includes(searchTerm.trim()) || item.glyph.includes(searchTerm.trim());
+        return matchCat && matchSearch;
+      });
+
+      grid.innerHTML = list.map(item => `
+        <button class="emoji-card" type="button" style="--glow:${item.glow}" onclick="openEmojiModal(${item.id})">
+          <span class="emoji-num">#${item.id}</span>
+          <span class="emoji-glyph">${item.glyph}</span>
+          <span class="emoji-name">${item.name}</span>
+          <span class="emoji-cat">${item.cat}</span>
+        </button>
+      `).join("");
+    }
+
+    function openEmojiModal(id) {
+      selectedEmoji = EMOJIS.find(e => e.id === id);
+      if (!selectedEmoji) return;
+      document.getElementById("modalEmoji").textContent = selectedEmoji.glyph;
+      document.getElementById("modalTitle").textContent = `طلب ${selectedEmoji.name}`;
+      document.getElementById("modalSub").textContent = `إيموجي رقم #${selectedEmoji.id} — ${selectedEmoji.cat}`;
+      statusMsg.textContent = "";
+      phoneInput.value = "";
+      backdrop.classList.add("open");
+      setTimeout(() => phoneInput.focus(), 60);
+    }
+
+    function closeModal() {
+      backdrop.classList.remove("open");
+    }
+
+    document.getElementById("closeModal").addEventListener("click", closeModal);
+    backdrop.addEventListener("click", e => { if (e.target === backdrop) closeModal(); });
+
+    const RANDOM_WA_MESSAGES = [
+      (e) => `${e} رسالتك العشوائية وصلت! حظك النهارده حلو ومفاجآتك شغالة.`,
+      (e) => `${e} أحلى مسا عليك! اخترت إيموجي في الجون ودي رسالتك العشوائية.`,
+      (e) => `${e} إشارة من الكون: خليك جاهز لخبر حلو قريب جداً.`,
+      (e) => `${e} اختيارك رايق! كمل يومك بابتسامة وشاركنا طاقتك.`
+    ];
+
+    function normalizePhone(raw) {
+      const d = raw.replace(/\D/g, "");
+      if (d.startsWith("20")) return d;
+      if (d.startsWith("0")) return "20" + d.slice(1);
+      return "20" + d;
+    }
+
+    phoneForm.addEventListener("submit", e => {
+      e.preventDefault();
+      const phone = phoneInput.value.trim();
+      if (!phone || !selectedEmoji) return;
+      const msgFn = RANDOM_WA_MESSAGES[Math.floor(Math.random() * RANDOM_WA_MESSAGES.length)];
+      const randomText = msgFn(selectedEmoji.glyph);
+      const waPhone = normalizePhone(phone);
+      const waUrl = `https://wa.me/${waPhone}?text=${encodeURIComponent(randomText)}`;
+
+      statusMsg.innerHTML = `تم تجهيز رسالتك العشوائية لـ ${selectedEmoji.glyph} على الرقم ${phone}. <a href="${waUrl}" target="_blank" rel="noopener noreferrer" style="color:#67e8f9;text-decoration:underline;">فتح واتساب</a> — للدعم: 01121196880 إنستا باي.`;
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+    });
+
+    document.getElementById("filters").addEventListener("click", e => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      activeCat = btn.dataset.cat;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.toggle("active", b === btn));
+      renderGrid();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", e => {
+      searchTerm = e.target.value;
+      renderGrid();
+    });
+
+    function copyInstaPay() {
+      navigator.clipboard?.writeText("01121196880");
+      const toast = document.getElementById("toast");
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2000);
+    }
+
+    renderGrid();
+  </script>
+</body>
+</html>
